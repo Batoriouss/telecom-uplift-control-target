@@ -1,6 +1,7 @@
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
-from scipy import stats
 
 TARGET_SHARE = 0.5
 N_PRE_WEEKS = 6
@@ -100,6 +101,10 @@ if __name__ == "__main__":
         "subscriber_id", "region", "segment", "tariff", "age_group",
         "tenure_months", "baseline_weekly_revenue", "group", "activated",
     ]
+
+
+
+    Path("data").mkdir(exist_ok=True)
     subs[public_cols].to_csv("data/subscribers.csv", index=False)
     weekly.to_csv("data/weekly_revenue.csv.gz", index=False, compression="gzip")
 
